@@ -1,0 +1,44 @@
+name: User Story
+description: Пользовательская история с приоритетом и критериями приёмки
+title: "US-XX: "
+labels: ["story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Одна история — одна возможность пользователя. Номер в заголовке: US-01, US-02 и так далее.
+        После создания назначьте ответственного (**Assignees**), метку приоритета и веху (**Milestone**).
+  - type: textarea
+    id: story
+    attributes:
+      label: История
+      description: "Как [роль], я хочу [действие], чтобы [ценность]."
+      placeholder: Как кладовщик, я хочу принимать партии с датой годности, чтобы списывать просроченный товар вовремя.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Приоритет
+      options:
+        - Must — без этого продукт не работает
+        - Should — важно, но можно отложить
+        - Could — приятное дополнение
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Критерии приёмки
+      description: Дано / Когда / Тогда. Каждый критерий можно проверить тестом.
+      value: |
+        1. **Дано** … **Когда** … **Тогда** …
+        2. **Дано** … **Когда** … **Тогда** …
+    validations:
+      required: true
+  - type: input
+    id: test-cases
+    attributes:
+      label: Тест-кейсы
+      description: Номера тест-кейсов из docs/TESTING.md
+      placeholder: TC-01, TC-02
